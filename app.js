@@ -14,7 +14,7 @@ mettre("logo", C.mariee[0] + " & " + C.marie[0]);
 mettre("mariee", C.mariee); mettre("marie", C.marie);
 mettre("date", Date1 + ", " + C.ville); mettre("mot", C.mot); mettre("jour", Date1);
 $("fond").src = $("photo").src = C.photo; $("photo").alt = C.photoDescription;
-mettre("pli-noms", C.mariee + " & " + C.marie); mettre("cachet", C.mariee[0] + "&" + C.marie[0]); $("pli-photo").src = C.photo;
+mettre("pli-noms", C.mariee + " & " + C.marie); mettre("cachet", C.mariee[0] + "&" + C.marie[0]); mettre("sceau", C.mariee[0] + "&" + C.marie[0]); $("pli-photo").src = C.photo;
 mettre("limite", C.reponseAvant); mettre("pied-noms", C.noms); mettre("pied-date", Date1 + ", " + C.ville);
 $("demo").hidden = !C.demo;
 $("contact").href = wa(C.whatsapp, "Bonjour, j'ai une question sur le mariage " + deNoms + ".");
@@ -41,7 +41,16 @@ function ajuster() {
 ajuster(); addEventListener("resize", ajuster); document.fonts.ready.then(ajuster); addEventListener("load", ajuster);
 
 /* Listes */
-C.programme.forEach(p => { const li = el("li"), d = el("div"); d.append(el("h3", p.titre), el("p", p.detail)); li.append(el("b", p.heure), d); $("etapes").append(li); });
+const versMaps = lieu => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(lieu);
+C.programme.forEach(p => {
+  const li = el("li"), d = el("div"), aide = el("div", null, "aide");
+  d.append(el("h3", p.titre), el("p", p.lieu, "ou"), el("p", p.detail));
+  if (p.contact) { const t = el("p", null, "guide"); t.append(el("b", p.contact.nom), " " + p.contact.accueil + "\u00a0: ", el("span", p.contact.numero)); d.append(t); }
+  if (p.recherche) { const a = el("a", "Itinéraire", "btn plein"); a.href = versMaps(p.recherche); a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", "Itinéraire vers " + p.lieu); aide.append(a); }
+  if (p.contact) { const a = el("a", "Appeler " + p.contact.nom, "btn contour"); a.href = "tel:" + p.contact.numero.replace(/[^+\d]/g, ""); aide.append(a); }
+  if (aide.childElementCount) d.append(aide);
+  li.append(el("b", p.heure), d); $("etapes").append(li);
+});
 mettre("tenue-titre", C.tenue.titre); mettre("tenue-texte", C.tenue.texte);
 C.tenue.couleurs.forEach(c => { const li = el("li"), p = el("p"); li.style.setProperty("--c", c.code); p.append(el("b", c.nom), c.pour); li.append(p); $("tissus").append(li); });
 C.histoire.forEach(m => { const f = el("article"), d = el("div"), i = el("img"); i.src = m.image; i.alt = ""; d.append(el("b", m.annee), el("h3", m.titre), el("p", m.texte)); f.append(i, d); $("moments").append(f); });
@@ -50,7 +59,7 @@ if (!C.histoire.length) { $("histoire").hidden = true; document.querySelector('n
 /* Lieu */
 mettre("lieu-nom", C.lieu.nom); mettre("lieu-adresse", C.lieu.adresse); mettre("lieu-repere", C.lieu.repere);
 const q = encodeURIComponent(C.lieu.recherche);
-$("itineraire").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+$("itineraire").href = versMaps(C.lieu.recherche);
 $("carte").src = "https://www.google.com/maps?q=" + q + "&z=14&hl=fr&output=embed";
 
 /* Cadeaux */
@@ -73,19 +82,26 @@ C.cadeaux.forEach(c => {
   l.append(b); d.append(g, l); $("comptes").append(d);
 });
 
-/* Compte à rebours */
+/* Compte à rebours : seul le chiffre qui change bouge */
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cases = ["jours", "heures", "minutes", "secondes"].map(n => { const d = el("div"), dt = el("dt"), dd = el("dd"); d.append(dt, dd); $("compte").append(d); return { n, dt, dd }; });
 function rebours() {
-  const t = Math.floor((debut - Date.now()) / 1000), m = Math.floor(t / 60), zone = $("compte");
-  zone.replaceChildren();
-  if (t < 0) { zone.hidden = true; return; }
-  [["jours", Math.floor(m / 1440)], ["heures", Math.floor(m / 60) % 24], ["minutes", m % 60], ["secondes", t % 60]].forEach(([n, v]) => { const d = el("div"); d.append(el("dt", v < 2 ? n.slice(0, -1) : n), el("dd", v)); zone.append(d); });
+  const t = Math.floor((debut - Date.now()) / 1000), m = Math.floor(t / 60);
+  if (t < 0) { $("compte").hidden = true; return; }
+  [Math.floor(m / 1440), Math.floor(m / 60) % 24, m % 60, t % 60].forEach((v, i) => {
+    const { n, dt, dd } = cases[i];
+    if (dd.textContent === String(v)) return;
+    const premier = !dd.textContent;
+    dd.textContent = v; dt.textContent = v < 2 ? n.slice(0, -1) : n;
+    if (!premier && !calme) dd.animate([{ transform: "translateY(-45%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.8,.3,1)" });
+  });
 }
 rebours(); setInterval(rebours, 1000);
 
 /* Agenda (.ics : iPhone, Android, ordinateur) */
 $("agenda").addEventListener("click", () => {
   const f = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ""), s = t => t.replace(/([\\,;])/g, "\\$1");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//FR", "BEGIN:VEVENT", "UID:" + f(C.debut) + "@invitation", "DTSTAMP:" + f(Date.now()), "DTSTART:" + f(C.debut), "DTEND:" + f(C.fin), "SUMMARY:" + s("Mariage " + deNoms), "LOCATION:" + s(C.programme[0].detail), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//FR", "BEGIN:VEVENT", "UID:" + f(C.debut) + "@invitation", "DTSTAMP:" + f(Date.now()), "DTSTART:" + f(C.debut), "DTEND:" + f(C.fin), "SUMMARY:" + s("Mariage " + deNoms), "LOCATION:" + s(C.programme[0].lieu), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = el("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "mariage.ics"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });
@@ -130,13 +146,15 @@ form.addEventListener("submit", async e => {
   mettre("merci-wa", enregistre ? "Prévenir aussi sur WhatsApp" : "Envoyer sur WhatsApp");
   $("merci-wa").className = "btn large " + (enregistre ? "contour" : "plein");
   $("merci-wa").href = wa(C.whatsapp, (vient ? "Bonjour, c'est " + nom + ". Je serai au mariage " + deNoms + ". Nombre de personnes : " + r.nombre + "." : "Bonjour, c'est " + nom + ". Je ne pourrai pas être au mariage " + deNoms + ".") + (r.message ? "\n\n" + r.message : ""));
+  $("sceau").hidden = !vient;
   form.hidden = true; $("merci").hidden = false; $("merci").focus();
   if (vient) pluie(50);
 });
 $("modifier").addEventListener("click", () => { form.hidden = false; $("merci").hidden = true; $("nom").focus(); });
 
-/* Pétales de bougainvillier */
-const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Pétales de bougainvillier : ils s'écartent au passage du doigt ou de la souris */
+const doigt = { x: -999, y: -999 };
+addEventListener("pointermove", e => { doigt.x = e.clientX; doigt.y = e.clientY; }, { passive: true });
 const toile = $("petales"), ctx = toile.getContext("2d");
 let petales = [], anime = 0, avant = 0, surAccueil = true;
 const hasard = (a, b) => a + Math.random() * (b - a);
@@ -149,6 +167,8 @@ function dessiner(t) {
   if (surAccueil && petales.length < 16 && Math.random() < .06) petales.push(petale(-20));
   petales.forEach(p => {
     p.y += p.vy * dt; p.a += p.va * dt; p.x += Math.sin(p.y / 60 + p.p) * 26 * dt;
+    const ex = p.x - doigt.x, ey = p.y - doigt.y, loin = Math.hypot(ex, ey);
+    if (loin < 110 && loin > 1) { const f = (110 - loin) * 5 * dt; p.x += ex / loin * f; p.y += ey / loin * f * .6; p.a += f * .06; }
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, .45 + .55 * Math.abs(Math.sin(p.y / 70 + p.p)));
     ctx.fillStyle = p.c; ctx.beginPath(); ctx.moveTo(0, p.r); ctx.bezierCurveTo(-p.r * 1.2, 0, -p.r * .6, -p.r, 0, -p.r * 1.1); ctx.bezierCurveTo(p.r * .6, -p.r, p.r * 1.2, 0, 0, p.r); ctx.fill(); ctx.restore();
   });
@@ -184,11 +204,40 @@ new IntersectionObserver(es => {
 new IntersectionObserver(es => { surReponse = es[0].isIntersecting; $("barre").classList.toggle("visible", !surAccueil && !surReponse); }, { rootMargin: "0px 0px -20%" }).observe($("reponse"));
 
 /* Mouvement au défilement */
-if (!calme) {
-  let prevu = false;
-  addEventListener("scroll", () => { if (!prevu && scrollY < innerHeight) { prevu = true; requestAnimationFrame(() => { $("scene").style.setProperty("--y", scrollY + "px"); prevu = false; }); } }, { passive: true });
-  const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("la"); arrive.unobserve(e.target); } }), { rootMargin: "0px 0px -8%" });
-  document.querySelectorAll("main h2, #moments article, .etapes li, .tissus li, .comptes > div").forEach(e => { e.classList.add("arrive"); arrive.observe(e); });
+const etapes = [...document.querySelectorAll(".etapes li")];
+if (calme) etapes.forEach(e => e.classList.add("passee"));
+else {
+  const photos = [...document.querySelectorAll("#moments img")];
+  let prevu = false, attente = [];
+  const defiler = () => {
+    prevu = false;
+    const h = innerHeight, repere = h * .62;
+    if (scrollY < h) $("accueil").style.setProperty("--y", scrollY + "px");
+    const f = $("fil").getBoundingClientRect();
+    if (f.top < h * 1.5 && f.bottom > -h) {
+      const hauts = etapes.map(e => e.getBoundingClientRect().top);
+      $("fil").style.setProperty("--p", Math.min(1, Math.max(0, (repere - f.top) / f.height)));
+      etapes.forEach((e, i) => e.classList.toggle("passee", hauts[i] + 16 < repere));
+    }
+    if (attente.length) {
+      const fin = scrollY + h >= document.documentElement.scrollHeight - 4;
+      const vus = attente.filter(e => fin || e.getBoundingClientRect().top < h * .88);
+      vus.forEach(e => e.classList.add("la"));
+      if (vus.length) attente = attente.filter(e => !vus.includes(e));
+    }
+    const rects = photos.map(p => p.getBoundingClientRect());
+    photos.forEach((p, i) => { const r = rects[i]; if (r.bottom > 0 && r.top < h) p.style.setProperty("--v", (((r.top + r.height / 2) / h - .5) * -16).toFixed(1) + "%"); });
+  };
+  const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(defiler); } };
+  addEventListener("scroll", demander, { passive: true }); addEventListener("resize", demander); addEventListener("load", demander);
+  const guetter = (choix, classe) => document.querySelectorAll(choix).forEach(e => { e.classList.add(classe); attente.push(e); });
+  guetter("main h2", "ecrit");
+  guetter("#moments article", "devoile");
+  guetter(".tissus li", "deroule");
+  guetter(".lisiere", "tisse");
+  guetter("#carte", "situe");
+  guetter(".histoire .mot, .etapes li>div, .comptes>div, #formulaire>*, .pied>*", "arrive");
+  defiler();
 }
 
 /* Menu mobile */

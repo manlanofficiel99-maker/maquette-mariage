@@ -19,7 +19,7 @@
 <link rel="icon" href="images/icone.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -60,10 +60,11 @@
 
 <section class="bande histoire" id="histoire"><h2>Notre histoire</h2><p class="mot" id="mot"></p><div id="moments"></div></section>
 
+<div class="lisiere" aria-hidden="true"></div>
 <section class="bande" id="programme">
   <div class="dedans">
     <div class="intro"><h2>Le programme</h2><p id="jour"></p><button class="btn contour" id="agenda" type="button">Ajouter à mon agenda</button></div>
-    <ol class="etapes" id="etapes"></ol>
+    <div class="parcours"><span class="fil" id="fil" aria-hidden="true"></span><ol class="etapes" id="etapes"></ol></div>
   </div>
 </section>
 
@@ -105,6 +106,7 @@
       <button class="btn plein large" id="envoyer" type="submit">Envoyer ma réponse</button>
     </form>
     <div class="merci" id="merci" tabindex="-1" hidden>
+      <div class="sceau" id="sceau" aria-hidden="true"></div>
       <h3 id="merci-titre"></h3><p id="merci-texte"></p>
       <a class="btn plein large" id="merci-wa" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
       <button class="btn contour large" id="modifier" type="button">Modifier ma réponse</button>
@@ -114,6 +116,7 @@
 </main>
 
 <footer class="bande">
+  <div class="lisiere" aria-hidden="true"></div>
   <div class="pied">
     <div><p class="gros" id="pied-noms"></p><p id="pied-date"></p></div>
     <nav aria-label="Pied de page"><h2>L'invitation</h2><a href="#programme">Programme</a><a href="#lieu">Itinéraire</a><a href="#reponse">Confirmer</a></nav>
@@ -124,7 +127,7 @@
 </footer>
 <nav class="barre" id="barre" aria-label="Accès rapide"><a href="#reponse">Je réponds</a><a href="#lieu">Itinéraire</a><a href="#cadeau">Cadeau</a></nav>
 <noscript><p class="bande">Activez JavaScript pour afficher cette invitation.</p></noscript>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
