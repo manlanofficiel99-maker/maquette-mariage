@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- À changer pour chaque mariage : ces lignes font l'aperçu du lien dans WhatsApp -->
+<title>Mariage de Mariam et Issa</title>
+<meta name="description" content="Samedi 10 avril 2027 à Ouagadougou. Programme, tenue, itinéraire et confirmation de présence.">
+<meta property="og:title" content="Mariam et Issa se marient">
+<meta property="og:description" content="Samedi 10 avril 2027 à Ouagadougou. Programme, tenue, itinéraire et confirmation de présence.">
+<meta property="og:image" content="https://manlanofficiel99-maker.github.io/maquette-mariage/images/apercu.jpg">
+<meta property="og:url" content="https://manlanofficiel99-maker.github.io/maquette-mariage/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<!-- Fin des lignes à changer -->
+<meta name="theme-color" content="#a3195b">
+<link rel="icon" href="images/icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="ouverture" id="ouverture" role="dialog" aria-modal="true" aria-labelledby="pli-pour pli-noms">
+  <div class="lettre" id="lettre">
+    <div class="dos"></div>
+    <div class="carte"><img id="pli-photo" alt=""><p>Nous nous marions</p><p class="noms" id="pli-noms"></p></div>
+    <div class="poche"><p id="pli-pour">Vous êtes invité</p></div>
+    <div class="rabat"><i class="dehors"></i><i class="dedans"></i></div>
+    <div class="cachet" id="cachet" aria-hidden="true"></div>
+  </div>
+  <button class="btn blanc" id="ouvrir" type="button">Ouvrir l'invitation</button>
+</div>
+<canvas id="petales" aria-hidden="true"></canvas>
+<header class="tete">
+  <a class="logo" href="#accueil" id="logo" aria-label="Accueil"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span><span class="vh">Ouvrir le menu</span></button>
+  <nav id="menu" aria-label="Menu principal">
+    <button class="fermer" id="fermer" type="button"><span aria-hidden="true">×</span><span class="vh">Fermer le menu</span></button>
+    <a href="#histoire">Histoire</a><a href="#programme">Programme</a><a href="#tenue">Tenue</a><a href="#lieu">Lieu</a><a href="#cadeau">Cadeau</a>
+    <a class="btn plein" href="#reponse">Confirmer</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="accueil" id="accueil">
+  <div class="scene" id="scene">
+    <img class="fond" id="fond" alt=""><img class="photo" id="photo" alt="">
+  </div>
+  <div class="mots">
+    <p class="pour" id="pour">Nous nous marions</p>
+    <h1><span id="mariee"></span> <i>&amp;</i> <span id="marie"></span></h1>
+    <p class="date" id="date"></p>
+    <dl class="compte" id="compte" aria-label="Temps restant avant le mariage"></dl>
+    <p class="actions"><a class="btn blanc" href="#reponse">Confirmer ma présence</a></p>
+  </div>
+</section>
+
+<section class="bande histoire" id="histoire"><h2>Notre histoire</h2><p class="mot" id="mot"></p><div id="moments"></div></section>
+
+<section class="bande" id="programme">
+  <div class="dedans">
+    <div class="intro"><h2>Le programme</h2><p id="jour"></p><button class="btn contour" id="agenda" type="button">Ajouter à mon agenda</button></div>
+    <ol class="etapes" id="etapes"></ol>
+  </div>
+</section>
+
+<section class="tenue" id="tenue">
+  <div class="bande"><h2 id="tenue-titre"></h2><p id="tenue-texte"></p></div>
+  <ul class="tissus" id="tissus"></ul>
+</section>
+
+<section class="lieu" id="lieu">
+  <div class="bande">
+    <h2>Pour venir</h2>
+    <p class="gros" id="lieu-nom"></p><p id="lieu-adresse"></p><p id="lieu-repere"></p>
+    <a class="btn plein" id="itineraire" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
+  </div>
+  <iframe id="carte" title="Carte Google Maps du lieu" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+</section>
+
+<section class="bande cadeau" id="cadeau">
+  <div class="dedans">
+    <div class="intro"><h2>Envoyer un cadeau</h2><p>Votre présence compte avant tout. Si vous êtes loin ou si vous souhaitez participer, voici comment faire. Vérifiez le nom du titulaire avant de valider l'envoi.</p></div>
+    <div class="comptes" id="comptes"></div>
+  </div>
+  <p class="vh" id="annonce" role="status"></p>
+</section>
+
+<section class="bande" id="reponse">
+  <div class="dedans">
+    <div class="intro"><h2>Serez-vous des nôtres ?</h2><p>Merci de répondre avant le <b id="limite"></b>. Seuls les mariés et l'organisation les reçoivent, pour préparer la fête.</p></div>
+    <form id="formulaire" method="post" novalidate>
+      <div class="champ"><label for="nom">Votre nom (obligatoire)</label>
+        <input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="erreur" id="err-nom"></p></div>
+      <fieldset class="champ"><legend>Votre réponse (obligatoire)</legend>
+        <div class="choix"><label><input type="radio" name="vient" value="oui" required aria-describedby="err-vient"> Je viens</label><label><input type="radio" name="vient" value="non" required aria-describedby="err-vient"> Je ne peux pas venir</label></div>
+        <p class="erreur" id="err-vient"></p></fieldset>
+      <div class="champ" id="bloc-nombre"><label for="nombre">Nombre de personnes, vous compris</label>
+        <select id="nombre" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="champ"><label for="message">Un mot pour les mariés (facultatif)</label><textarea id="message" name="message" rows="3" maxlength="300"></textarea></div>
+      <div class="vh" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <button class="btn plein large" id="envoyer" type="submit">Envoyer ma réponse</button>
+    </form>
+    <div class="merci" id="merci" tabindex="-1" hidden>
+      <h3 id="merci-titre"></h3><p id="merci-texte"></p>
+      <a class="btn plein large" id="merci-wa" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
+      <button class="btn contour large" id="modifier" type="button">Modifier ma réponse</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bande">
+  <div class="pied">
+    <div><p class="gros" id="pied-noms"></p><p id="pied-date"></p></div>
+    <nav aria-label="Pied de page"><h2>L'invitation</h2><a href="#programme">Programme</a><a href="#lieu">Itinéraire</a><a href="#reponse">Confirmer</a></nav>
+    <div><h2>Contact</h2><a id="contact" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a><a href="liste.html">Liste des invités</a></div>
+  </div>
+  <p class="signe">Invitation créée par <span id="signature"></span></p>
+  <p id="demo" hidden>Exemple de démonstration : noms, lieu de réception, numéros et histoire fictifs. Photos Unsplash (Samwel Francis, Andrew Itaga) : les personnes n'ont aucun lien avec cet exemple.</p>
+</footer>
+<nav class="barre" id="barre" aria-label="Accès rapide"><a href="#reponse">Je réponds</a><a href="#lieu">Itinéraire</a><a href="#cadeau">Cadeau</a></nav>
+<noscript><p class="bande">Activez JavaScript pour afficher cette invitation.</p></noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

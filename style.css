@@ -1,0 +1,219 @@
+:root{color-scheme:light;--rose:#a3195b;--nuit:#4d0a2e;--mangue:#f7a823;--lagune:#0b6b75;--pale:#fde6ea;--encre:#33101f;--large:1240px;--marge:max(5vw,16px,(100vw - var(--large))/2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.gros,.logo{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(32px,4.4vw,52px);text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lagune);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:fixed;top:8px;left:8px;z-index:30;background:#fff;padding:12px 16px;transform:translateY(-200%)}.saut:focus{transform:none}
+.bande{padding:clamp(56px,8vw,112px) var(--marge)}
+.dedans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,7vw,112px);max-width:var(--large);margin:auto}
+.intro{display:grid;gap:18px;align-content:start;justify-items:start}
+.gros{font-size:clamp(24px,2.6vw,32px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:2px solid transparent;border-radius:999px;font:700 17px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:none;color:inherit}
+.btn.plein{background:var(--rose);color:#fff}.btn.plein:hover{background:var(--nuit)}
+.btn.mangue{background:var(--mangue);color:var(--nuit)}.btn.mangue:hover{background:#ffc25c}
+.btn.contour{border-color:currentColor}.btn.contour:hover{background:var(--pale);color:var(--nuit)}
+.btn.large{width:100%}.btn:disabled{opacity:.7;cursor:wait}
+
+.tete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--marge);background:#fff}
+.logo{font-size:26px;color:var(--rose);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.tete nav{display:flex;align-items:center;gap:clamp(8px,1.6vw,24px)}
+.tete nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px;text-decoration:none;font-weight:600;border-block:3px solid transparent}
+.tete nav a:not(.btn):hover,.tete nav a[aria-current]:not(.btn){border-bottom-color:var(--mangue)}
+.tete .btn{min-height:44px;padding-block:6px}
+.burger,.fermer{display:none;width:48px;height:48px;border:0;background:none;color:var(--rose);font-size:28px;line-height:1;cursor:pointer}
+
+.accueil :focus-visible,.cadeau :focus-visible,footer :focus-visible{outline-color:#fff}
+
+.etapes{list-style:none;margin:0;padding:0}
+.etapes li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:2px solid var(--pale)}
+.etapes li:first-child{border:0;padding-top:0}
+.etapes b{font:400 clamp(23px,2.2vw,29px)/1.2 "Yeseva One",Georgia,serif;color:var(--rose);white-space:nowrap}
+.etapes h3{font:700 20px/1.35 Figtree,system-ui,sans-serif}
+
+.tenue{background:var(--pale)}
+.tenue .bande{display:grid;gap:18px;padding-bottom:40px;}
+.tissus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tissus li{position:relative;min-height:clamp(240px,30vw,400px);display:flex;align-items:flex-end;background-color:var(--c);background-image:radial-gradient(circle at 50% 50%,transparent 0 13px,#ffffff38 13.5px 17px,transparent 17.5px 25px,#ffffff26 25.5px 28px,transparent 28.5px),radial-gradient(circle at 50% 50%,#0000001f 0 7px,transparent 7.5px);background-size:72px 72px,72px 72px;background-position:0 0,36px 36px}
+.tissus p{background:#fff;padding:14px 22px 14px var(--marge);width:min(100%,19rem)}
+.tissus li+li p{padding-left:22px}
+.tissus b{display:block;font:400 25px/1.2 "Yeseva One",Georgia,serif}
+
+.lieu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.lieu .bande{display:grid;gap:12px;align-content:center;justify-items:start}
+.lieu .gros{margin-top:10px}.lieu .btn{margin-top:14px}
+.lieu iframe{border:0;width:100%;height:100%;min-height:440px;background:#d7ecee}
+
+.cadeau{background:var(--rose);color:#fff}
+.comptes{display:grid;gap:0}
+.comptes>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px 0;border-top:2px solid #ffffff40}
+.comptes>div:first-child{border:0;padding-top:0}
+.comptes strong{display:block;font:400 clamp(28px,3.4vw,42px)/1.15 "Yeseva One",Georgia,serif;white-space:nowrap}
+.comptes .liens{display:flex;flex-wrap:wrap;gap:12px}
+
+form,.merci{display:grid;gap:22px}
+.champ{border:0;margin:0;padding:0}
+label,legend{font-weight:600;padding:0}
+.champ>label,legend{display:block;margin-bottom:8px}
+input:not([type=radio]),select,textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid #b98a9c;border-radius:10px;background:#fff;color:inherit;font:17px/1.4 Figtree,system-ui,sans-serif}
+[aria-invalid=true]{border-color:#c01818!important}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}
+.choix label{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:2px solid #b98a9c;border-radius:10px;cursor:pointer}
+.choix label:has(:checked){border-color:var(--rose);background:var(--pale)}
+.choix input{width:22px;height:22px;margin:0;accent-color:var(--rose);flex:none}
+.erreur{color:#b01212;font-weight:600}.erreur:not(:empty){margin-top:6px}
+.merci h3{font-size:clamp(26px,3vw,36px)}.merci:focus{outline:none}.merci p{overflow-wrap:anywhere}
+
+footer{background:var(--nuit);color:#fff}
+.pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;max-width:var(--large);margin:0 auto 32px}
+.pied h2{font:700 17px/1.4 Figtree,system-ui,sans-serif}
+.pied a,.signe a{display:flex;align-items:center;min-height:44px;width:fit-content}
+.pied div p+p{margin-top:8px}
+.signe,#demo{max-width:var(--large);margin-inline:auto;font-size:15px}
+.signe a{display:inline-flex}
+
+/* Liste des invités */
+.gestion{max-width:1000px;margin:auto;display:grid;gap:28px}
+.gestion form{max-width:360px}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.chiffres div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.chiffres dd{margin:0;font:400 clamp(40px,7vw,72px)/1 "Yeseva One",Georgia,serif;color:var(--rose)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:2px solid var(--pale);vertical-align:top;overflow-wrap:anywhere}
+.outils{display:flex;flex-wrap:wrap;gap:12px}
+.retour{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+@media(max-width:860px){
+  .burger,.fermer{display:grid;place-items:center}
+  .tete nav{position:fixed;inset:0 0 0 auto;width:min(320px,100%);flex-direction:column;align-items:stretch;gap:8px;padding:8px var(--marge) 24px 24px;background:#fff;box-shadow:0 0 0 100vmax #4d0a2e99;visibility:hidden;transform:translateX(100%);box-shadow:none;overflow-y:auto}
+  .tete nav.ouvert{visibility:visible;transform:none;box-shadow:0 0 0 100vmax #4d0a2e99}
+  .fermer{align-self:flex-end;flex:none}
+  .tete nav a:not(.btn){font-size:20px;min-height:52px}
+}
+@media(max-width:700px){
+  .dedans,.lieu,.pied{grid-template-columns:minmax(0,1fr)}
+  .tissus{grid-template-columns:minmax(0,1fr)}
+  .tissus li{min-height:170px}.tissus li p,.tissus li+li p{padding-left:var(--marge)}
+  .lieu iframe{min-height:360px}
+  .etapes li{grid-template-columns:5.4em minmax(0,1fr);gap:4px 14px}
+  .mobile-non{display:none}
+}
+@media(min-width:1900px){body{font-size:19px}:root{--large:1480px}}
+@media(prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .2s}.tete nav{transition:transform .25s}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:701px){.lieu .bande{padding-right:5vw}}
+th{overflow-wrap:normal}
+@media(max-width:700px){.gestion table{font-size:16px}th,td{padding-right:8px}.chiffres dt{font-size:15px}}
+
+/* ---------- Accueil plein écran ---------- */
+h2,h1,.noms{font-family:"Alex Brush","Snell Roundhand",cursive}
+h2{font-size:clamp(50px,6.6vw,92px);line-height:1;color:var(--rose)}
+.cadeau h2,.histoire h2{color:#fff}.pied h2{color:inherit}
+.accueil{position:relative;display:grid;min-height:max(100svh,340px);overflow:hidden;background:#5a0d43;color:#fff}
+.scene{position:absolute;inset:0;--y:0px}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4d0a2ef2 0,#4d0a2ecc 40%,#4d0a2e33 62%,transparent 75%),linear-gradient(#4d0a2e99,transparent 22%)}
+.scene img{position:absolute;max-width:none}
+.fond{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px)}
+.photo{right:0;top:0;width:min(62vw,96svh);height:112%;object-fit:cover;object-position:50% 42%;transform:translateY(calc(var(--y)*-.1));-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.mots{position:relative;display:grid;align-content:center;justify-items:start;gap:clamp(10px,2.2vh,24px);padding:84px var(--marge) 40px}
+h1{white-space:nowrap;max-width:100%;font-size:clamp(84px,12.5vw,210px);line-height:.8;padding:.08em .05em .06em 0;text-shadow:0 4px 30px #4d0a2e80}
+h1 span:first-child{display:block}h1 i{font-style:normal;color:var(--mangue)}
+.pour{font-weight:600;font-size:clamp(18px,1.7vw,24px);overflow-wrap:anywhere}
+.date{font:400 clamp(21px,2.2vw,32px)/1.25 "Yeseva One",Georgia,serif}
+.compte{display:flex;gap:clamp(18px,2.6vw,38px);margin:0}
+.compte div{display:flex;flex-direction:column-reverse}
+.compte dd{margin:0;font:400 clamp(28px,3vw,44px)/1.1 "Yeseva One",Georgia,serif;font-variant-numeric:tabular-nums}
+.compte dt{font-size:15px}
+.btn.blanc{background:#fff;color:var(--rose)}.btn.blanc:hover{background:var(--mangue);color:var(--nuit)}
+body>.tete{position:sticky;margin-bottom:-64px;transition:background-color .3s}
+.gestion{padding-top:64px}.gestion h1{text-shadow:none;white-space:normal}
+.sur-accueil .tete{background:none}.sur-accueil .logo,.sur-accueil .burger{color:#fff}
+@media(min-width:861px){.sur-accueil .tete nav a{color:#fff}.sur-accueil .tete .btn.plein{background:#fff;color:var(--rose)}}
+.logo{font-family:"Alex Brush",cursive;font-size:36px}
+#petales{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+
+/* ---------- Lettre sur un Faso Dan Fani ---------- */
+.ferme{overflow:hidden}
+.ouverture{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:clamp(28px,6svh,60px);padding-top:10svh;
+  background:radial-gradient(circle at 50% 50%,transparent 20%,#2a0418b3 95%),repeating-linear-gradient(0deg,#0000002b 0 2px,transparent 2px 5px),
+  repeating-linear-gradient(90deg,#7d1247 0 46px,#f7a823 46px 52px,#4d0a2e 52px 62px,#fff3f6 62px 65px,#4d0a2e 65px 75px,#f7a823 75px 81px,#7d1247 81px 127px,#0b6b75 127px 145px,#fff3f6 145px 148px,#0b6b75 148px 166px)}
+.lettre{position:relative;width:min(88vw,600px,84svh);aspect-ratio:3/2;cursor:pointer}
+.lettre>*{position:absolute}
+.dos{inset:0;border-radius:10px;background:#084b57;box-shadow:0 30px 60px #1c0210b3}
+.poche{inset:0;z-index:3;border-radius:10px;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background:linear-gradient(90deg,#f7dfe6,#fbe9ee 50%,#f3d6df);display:grid;align-items:end;justify-items:center;padding:0 24px 5%;overflow:hidden}
+.poche::before{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,50% 43%,100% 100%);background:linear-gradient(#fff,#fdeff3)}
+.poche p{position:relative;max-width:none;white-space:nowrap;font:400 clamp(32px,8.4vw,56px)/1.1 "Alex Brush",cursive;color:var(--nuit)}
+.rabat{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform:perspective(1300px) rotateX(0);transform-style:preserve-3d}
+.rabat i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dehors{clip-path:polygon(0 0,100% 0,52% 98%,50% 100%,48% 98%);background:linear-gradient(#fff6f8,#f3d3dd)}
+.dedans{transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#0b6b75 0 22px,#f7a823 22px 26px,#084b57 26px 34px,#fff3f6 34px 36px,#084b57 36px 44px,#f7a823 44px 48px)}
+.cachet{z-index:5;left:50%;top:54%;width:20%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;font:400 clamp(20px,4.7vw,33px)/1 "Alex Brush",cursive;color:#4a2600;background:radial-gradient(circle at 36% 30%,#ffd27a,#f7a823 46%,#d07f0a);box-shadow:0 6px 14px #4d0a2e73,inset 0 0 0 6px #e8930f,inset 0 0 0 8px #ffce70}
+.carte{z-index:2;left:4%;right:4%;top:4%;bottom:5%;overflow:hidden;border-radius:6px;background:var(--nuit);color:#fff;display:grid;align-content:start;justify-items:center;gap:2px;padding:4.5% 20px;text-align:center}
+.carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%}
+.carte::after{content:"";position:absolute;inset:0;background:linear-gradient(#4d0a2ee6,#4d0a2e80 45%,transparent 70%)}
+.carte p{position:relative;z-index:1;font-weight:600}
+.carte .noms{font-weight:400}
+.noms{font-size:clamp(46px,12vw,84px);line-height:1;white-space:nowrap;max-width:none}
+
+/* ---------- Histoire ---------- */
+.histoire{background:var(--lagune);color:#fff}
+.histoire h2,.histoire>p,#moments{max-width:var(--large);margin-inline:auto}
+.histoire .mot{margin-top:16px;font-size:19px;max-width:none}
+#moments{display:grid;gap:clamp(36px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
+#moments article{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,5vw,72px);align-items:center}
+#moments article:nth-child(even) img{order:1}#moments article:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#moments img{width:100%;height:clamp(340px,42vw,600px);object-fit:cover;object-position:50% 22%;border-radius:min(24vw,220px) min(24vw,220px) 14px 14px}
+#moments b{font:400 clamp(52px,7vw,96px)/1 "Yeseva One",Georgia,serif;color:var(--mangue)}
+#moments h3{font-size:clamp(26px,2.8vw,38px);margin:6px 0 10px}
+
+/* ---------- Barre rapide (téléphone) ---------- */
+.barre{display:none}
+@media(max-width:700px){
+  .barre{position:fixed;z-index:18;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 8px 30px #4d0a2e59;transform:translateY(160%);visibility:hidden}
+  .barre.visible{transform:none;visibility:visible}
+  .barre a{display:grid;place-items:center;min-height:46px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;color:var(--rose)}
+  .barre a:first-child{background:var(--rose);color:#fff}
+  footer{padding-bottom:110px}
+  #moments article,#moments article:nth-child(even){grid-template-columns:minmax(0,1fr)}#moments article:nth-child(even) img{order:0}
+}
+@media(max-width:1100px) and (orientation:portrait){
+  .scene::after{background:linear-gradient(#4d0a2ee6,#4d0a2ea6 26%,transparent 42%,transparent 56%,#4d0a2ecc 74%,#4d0a2ef2)}
+  .photo{left:0;top:6%;width:100%;height:100%;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+  .mots{align-content:start;justify-items:center;text-align:center;padding:max(76px,10svh) 16px 24px;grid-template-rows:auto 1fr auto auto auto}
+  h1{font-size:min(27vw,12svh)}
+  .actions{align-self:end;width:100%}.actions .btn{width:min(100%,460px)}
+}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:64px}h1 span:first-child{display:inline}.mots{gap:8px;padding-block:62px 12px}.compte dt{font-size:13px}.compte dd{font-size:24px}.ouverture{gap:14px;padding-top:0}.lettre{width:min(60vw,72svh)}.poche p{font-size:30px}.cachet{font-size:19px}.noms{font-size:40px}}
+@media(prefers-reduced-motion:no-preference){
+  .lettre{animation:poser .9s cubic-bezier(.2,.8,.3,1) both}
+  .cachet{animation:respirer 2.4s 1s ease-in-out infinite}
+  .ouverte{pointer-events:none;animation:partir .8s 2.45s both}
+  .ouverte .btn{opacity:0;transition:opacity .25s}
+  .ouverte .cachet{animation:briser .4s both}
+  .ouverte .rabat{animation:lever .8s .3s cubic-bezier(.5,0,.3,1) both}
+  .ouverte .carte{animation:sortir 2.1s 1s cubic-bezier(.45,0,.2,1) both}
+  .ouverte .poche,.ouverte .dos{animation:tomber .8s 2.1s ease-in both}
+  .ouverte .carte p,.ouverte .carte::after{animation:partir .3s 2.1s both}
+  @keyframes poser{from{opacity:0;transform:translateY(-60px) rotate(-7deg) scale(1.15)}}
+  @keyframes respirer{50%{scale:1.07}}
+  @keyframes briser{40%{scale:1.15;opacity:1}to{scale:1.5;opacity:0}}
+  @keyframes lever{0%{z-index:4}50%{z-index:4}51%{z-index:1}to{z-index:1;transform:perspective(1300px) rotateX(180deg)}}
+  @keyframes sortir{45%{transform:translateY(-72%);z-index:2}56%{transform:translateY(-72%);z-index:2}57%{z-index:6}to{transform:translateY(-10%) scale(2.6);z-index:6}}
+  @keyframes tomber{to{transform:translateY(90vh)}}
+  @keyframes partir{to{opacity:0}}
+  .entree .scene{animation:entrer 2.6s cubic-bezier(.2,.6,.2,1) both}
+  .entree .mots>*{animation:monte 1s 1s both}.entree .mots>:nth-child(2){animation-delay:1.15s}.entree .mots>:nth-child(3){animation-delay:1.4s}.entree .mots>:nth-child(n+4){animation-delay:1.6s}
+  @keyframes entrer{from{transform:scale(1.22)}}
+  @keyframes monte{from{opacity:0;transform:translateY(28px)}}
+  .arrive{opacity:0;translate:0 34px;transition:opacity .8s,translate .8s cubic-bezier(.2,.7,.2,1)}.arrive.la{opacity:1;translate:0 0}
+  .barre{transition:transform .3s,visibility .3s}
+}
