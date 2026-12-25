@@ -154,8 +154,8 @@ body>.tete{position:sticky;margin-bottom:-64px;transition:background-color .3s}
 .poche p{position:relative;max-width:none;white-space:nowrap;font:400 clamp(32px,8.4vw,56px)/1.1 "Alex Brush",cursive;color:var(--nuit)}
 .rabat{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform:perspective(1300px) rotateX(0);transform-style:preserve-3d}
 .rabat i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.dehors{clip-path:polygon(0 0,100% 0,52% 98%,50% 100%,48% 98%);background:linear-gradient(#fff6f8,#f3d3dd)}
-.dedans{transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#0b6b75 0 22px,#f7a823 22px 26px,#084b57 26px 34px,#fff3f6 34px 36px,#084b57 36px 44px,#f7a823 44px 48px)}
+.rabat-dehors{clip-path:polygon(0 0,100% 0,52% 98%,50% 100%,48% 98%);background:linear-gradient(#fff6f8,#f3d3dd)}
+.rabat-doublure{transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#0b6b75 0 22px,#f7a823 22px 26px,#084b57 26px 34px,#fff3f6 34px 36px,#084b57 36px 44px,#f7a823 44px 48px)}
 .cachet{z-index:5;left:50%;top:54%;width:20%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;font:400 clamp(20px,4.7vw,33px)/1 "Alex Brush",cursive;color:#4a2600;background:radial-gradient(circle at 36% 30%,#ffd27a,#f7a823 46%,#d07f0a);box-shadow:0 6px 14px #4d0a2e73,inset 0 0 0 6px #e8930f,inset 0 0 0 8px #ffce70}
 .carte{z-index:2;left:4%;right:4%;top:4%;bottom:5%;overflow:hidden;border-radius:6px;background:var(--nuit);color:#fff;display:grid;align-content:start;justify-items:center;gap:2px;padding:4.5% 20px;text-align:center}
 .carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%}
